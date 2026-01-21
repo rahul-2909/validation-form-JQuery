@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Form Validation</title>
+  <link rel="stylesheet" href="solution.css" />
+</head>
+
+<body>
+  <form id="myForm"
+      onsubmit="return validateForm();"
+      action="http://localhost:3000/submit-form"
+      method="POST"
+      enctype="multipart/form-data">
+
+
+    <!-- <form id="myForm" onsubmit="return validateForm();"> -->
+      <h2 id="heading">Validation Form</h2>
+
+      <div class="form-row">
+        <label class="form-label" for="department">Department</label>
+        <select id="department" class="form-input" onchange="changeDepartment()">
+          <option value="">Select</option>
+          <option value="sales">Sales</option>
+          <option value="hr">HR</option>
+          <option value="it">IT</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label class="form-label" for="fname">First Name</label>
+        <input type="text" id="fname" class="form-input" />
+      </div>
+
+      <div class="form-row">
+        <label class="form-label" for="mname">Middle Name</label>
+        <input type="text" id="mname" class="form-input" />
+      </div>
+
+      <div class="form-row">
+        <label class="form-label" for="lname">Last Name</label>
+        <input type="text" id="lname" class="form-input" />
+      </div>
+
+      <div class="form-row">
+        <label class="form-label" for="email">Email</label>
+        <input type="text" id="email" class="form-input" />
+      </div>
+
+      <div class="form-row">
+        <label class="form-label" for="password">Password</label>
+        <input type="password" id="password" class="form-input" />
+      </div>
+
+      <div class="form-row">
+        <label class="form-label" for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" class="form-input" />
+      </div>
+
+      <div class="form-row">
+        <label class="form-label" for="profilePic">Profile Picture</label>
+        <!-- <input type="file" id="profilePic" class="form-input" /> -->
+         <input type="file" id="profilePic" name="profilePic" class="form-input" />
+
+      </div>
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <script src="solution.js"></script>
+</body>
+
+</html>

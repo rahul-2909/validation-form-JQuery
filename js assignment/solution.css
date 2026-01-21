@@ -1,0 +1,98 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f6f8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+#heading {
+  color: #1f618d;
+}
+
+form {
+  width: 420px;
+  background-color: #ffffff;
+  padding: 25px 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+form h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.form-row {
+  margin-bottom: 14px;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: #333;
+}
+
+.form-input,
+input[type="text"],
+input[type="password"],
+input[type="file"],
+select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 5px;
+  /* border: 1px solid #ccc; */
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.form-input:focus,
+input:focus,
+select:focus {
+  outline: none;
+  /* border-color: #555; */
+  background-color: #fafafa;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 15px;
+  background-color: #00b303;
+  color: #ffffff;
+  font-size: 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #008f02;
+}
+
+/*css for the department change*/
+.sales-label {
+  color: #1f618d;
+}
+.sales-input {
+  /* border:2px solid #a04000; */
+  border: 2px solid  #1f618d;
+}
+
+.hr-label {
+  color: #1e8449;
+}
+.hr-input {
+  border-color: #1e8449;
+}
+
+.it-label {
+  color: #1f618d;
+}
+.it-input {
+  border-color: #1f618d;
+}

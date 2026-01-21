@@ -1,0 +1,812 @@
+/* ============================================
+   REGISTRATION FORM VALIDATION STYLES
+   Modern & Professional Design
+   ============================================ */
+
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body & Background */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-image: linear-gradient(135deg, rgba(224, 235, 255, 0.5), rgba(240, 232, 255, 0.5)), url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1200&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* ============================================
+   FLASH MESSAGE NOTIFICATION STYLES
+   ============================================ */
+.flash-message {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 16px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 9999;
+    opacity: 0;
+    transform: translateX(400px);
+    transition: all 0.3s ease;
+    max-width: 400px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.flash-message.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.flash-message.success {
+    background-color: #27ae60;
+    color: white;
+    border-left: 4px solid #229954;
+}
+
+.flash-message.error {
+    background-color: #e74c3c;
+    color: white;
+    border-left: 4px solid #c0392b;
+}
+
+.flash-message.warning {
+    background-color: #f39c12;
+    color: white;
+    border-left: 4px solid #d68910;
+}
+
+/* ============================================
+   CONTAINER & FORM STRUCTURE
+   ============================================ */
+.container {
+    width: 100%;
+    max-width: 500px;
+    padding: 40px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Headings */
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.form-subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+/* Form Groups & Labels */
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.required {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+.optional {
+    color: #95a5a6;
+    font-size: 12px;
+}
+
+/* ============================================
+   INPUT FIELDS & SELECT ELEMENTS
+   ============================================ */
+.form-input,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="file"],
+select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background-color: #f8f9fa;
+}
+
+input::placeholder {
+    color: #999;
+}
+
+/* Focus States */
+.form-input:focus,
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="file"]:focus,
+select:focus {
+    outline: none;
+    border-color: #667eea;
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* ============================================
+   PASSWORD INPUT WRAPPER & TOGGLE BUTTON
+   ============================================ */
+.password-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-input-wrapper input {
+    padding-right: 45px;
+    flex: 1;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 8px 10px;
+    color: #667eea;
+    transition: all 0.2s ease;
+    border-radius: 4px;
+}
+
+.password-toggle:hover {
+    background-color: rgba(102, 126, 234, 0.1);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.password-toggle:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+.password-toggle i {
+    display: block;
+}
+
+/* ============================================
+   PASSWORD REQUIREMENTS DISPLAY
+   ============================================ */
+.password-requirements {
+    display: none;
+    margin-top: 10px;
+    padding: 12px;
+    background-color: #f0f0f0;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.password-requirements.show {
+    display: block;
+}
+
+.requirements-title {
+    margin: 0 0 8px 0;
+    font-weight: 600;
+    color: #333;
+    font-size: 13px;
+}
+
+.requirement-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 6px;
+    color: #e74c3c;
+    font-size: 12px;
+}
+
+.requirement-item:last-child {
+    margin-bottom: 0;
+}
+
+.requirement-icon {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    text-align: center;
+    line-height: 18px;
+    font-weight: bold;
+    color: #e74c3c;
+    font-size: 10px;
+}
+
+.requirement-item.met .requirement-icon {
+    color: #27ae60;
+}
+
+.requirement-item.met {
+    color: #27ae60;
+}
+
+.requirement-item.met .requirement-icon::before {
+    content: '✓';
+}
+
+.password-hint,
+.file-hint {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+    color: #7f8c8d;
+}
+
+/* ============================================
+   VALIDATION FEEDBACK
+   ============================================ */
+.error-message {
+    display: block;
+    color: #e74c3c;
+    font-size: 12px;
+    margin-top: 5px;
+    min-height: 18px;
+}
+
+input.valid {
+    border-color: #27ae60;
+    background-color: #f0fff4;
+}
+
+input.invalid {
+    border-color: #e74c3c;
+    background-color: #fff5f5;
+}
+
+/* ============================================
+   DEPARTMENT-BASED STYLING
+   ============================================ */
+
+/* HR Department - Blue Theme */
+.form-group.hr-dept .form-input,
+.form-group.hr-dept .form-label {
+    border-color: #3498db;
+}
+
+.form-group.hr-dept .form-input:focus {
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+    border-color: #3498db;
+}
+
+.form-group.hr-dept .form-label {
+    color: #2980b9;
+}
+
+/* IT Department - Green Theme */
+.form-group.it-dept .form-input,
+.form-group.it-dept .form-label {
+    border-color: #27ae60;
+}
+
+.form-group.it-dept .form-input:focus {
+    box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.1);
+    border-color: #27ae60;
+}
+
+.form-group.it-dept .form-label {
+    color: #229954;
+}
+
+/* Sales Department - Orange Theme */
+.form-group.sales-dept .form-input,
+.form-group.sales-dept .form-label {
+    border-color: #e67e22;
+}
+
+.form-group.sales-dept .form-input:focus {
+    box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.1);
+    border-color: #e67e22;
+}
+
+.form-group.sales-dept .form-label {
+    color: #d35400;
+}
+
+/* Finance Department - Red Theme */
+.form-group.finance-dept .form-input,
+.form-group.finance-dept .form-label {
+    border-color: #e74c3c;
+}
+
+.form-group.finance-dept .form-input:focus {
+    box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+    border-color: #e74c3c;
+}
+
+.form-group.finance-dept .form-label {
+    color: #c0392b;
+}
+
+/* ============================================
+   BUTTON STYLES
+   ============================================ */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.submit-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(102, 126, 234, 0.6);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+.reset-btn {
+    background-color: #ecf0f1;
+    color: #333;
+    margin-top: 10px;
+}
+
+.reset-btn:hover {
+    background-color: #d5dbdb;
+    transform: translateY(-2px);
+}
+
+.reset-btn:active {
+    transform: translateY(0);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 600px) {
+    .container {
+        padding: 30px 20px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="file"] {
+        padding: 10px 12px;
+        font-size: 16px;
+    }
+
+    button {
+        padding: 10px;
+    }
+}
+
+/* Flash Message Styles */
+.flash-message {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 16px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 9999;
+    opacity: 0;
+    transform: translateX(400px);
+    transition: all 0.3s ease;
+    max-width: 400px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.flash-message.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.flash-message.success {
+    background-color: #27ae60;
+    color: white;
+    border-left: 4px solid #229954;
+}
+
+.flash-message.error {
+    background-color: #e74c3c;
+    color: white;
+    border-left: 4px solid #c0392b;
+}
+
+.flash-message.warning {
+    background-color: #f39c12;
+    color: white;
+    border-left: 4px solid #d68910;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    padding: 40px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.form-subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.required {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+.optional {
+    color: #95a5a6;
+    font-size: 12px;
+}
+
+.form-input,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="file"],
+select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background-color: #f8f9fa;
+}
+
+/* Password input wrapper */
+.password-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-input-wrapper input {
+    padding-right: 45px;
+}
+
+/* Password toggle button */
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 8px 10px;
+    color: #667eea;
+    transition: all 0.2s ease;
+    border-radius: 4px;
+}
+
+.password-toggle:active {
+    transform: scale(0.95);
+}
+
+.password-toggle i {
+    display: block;
+    text-align: center;
+}
+
+.form-input:focus,
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="file"]:focus,
+select:focus {
+    outline: none;
+    border-color: #667eea;
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+/* Department-based styling */
+.form-group.hr-dept .form-input,
+.form-group.hr-dept .form-label {
+    border-color: #3498db;
+}
+
+.form-group.hr-dept .form-input:focus {
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+    border-color: #3498db;
+}
+
+.form-group.hr-dept .form-label {
+    color: #2980b9;
+}
+
+.form-group.it-dept .form-input,
+.form-group.it-dept .form-label {
+    border-color: #27ae60;
+}
+
+.form-group.it-dept .form-input:focus {
+    box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.1);
+    border-color: #27ae60;
+}
+
+.form-group.it-dept .form-label {
+    color: #229954;
+}
+
+.form-group.sales-dept .form-input,
+.form-group.sales-dept .form-label {
+    border-color: #e67e22;
+}
+
+.form-group.sales-dept .form-input:focus {
+    box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.1);
+    border-color: #e67e22;
+}
+
+.form-group.sales-dept .form-label {
+    color: #d35400;
+}
+
+.form-group.finance-dept .form-input,
+.form-group.finance-dept .form-label {
+    border-color: #e74c3c;
+}
+
+.form-group.finance-dept .form-input:focus {
+    box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+    border-color: #e74c3c;
+}
+
+.form-group.finance-dept .form-label {
+    color: #c0392b;
+}
+
+.password-hint,
+.file-hint {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+    color: #7f8c8d;
+}
+
+/* Password requirements */
+.password-requirements {
+    display: none;
+    margin-top: 10px;
+    padding: 12px;
+    background-color: #f0f0f0;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.password-requirements.show {
+    display: block;
+}
+
+.requirements-title {
+    margin: 0 0 8px 0;
+    font-weight: 600;
+    color: #333;
+    font-size: 13px;
+}
+
+.requirement-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 6px;
+    color: #e74c3c;
+    font-size: 12px;
+}
+
+.requirement-item:last-child {
+    margin-bottom: 0;
+}
+
+.requirement-icon {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    text-align: center;
+    line-height: 18px;
+    font-weight: bold;
+    color: #e74c3c;
+    font-size: 10px;
+}
+
+.requirement-item.met .requirement-icon {
+    color: #27ae60;
+}
+
+.requirement-item.met {
+    color: #27ae60;
+}
+
+.requirement-item.met .requirement-icon::before {
+    content: '✓';
+}
+
+input::placeholder {
+    color: #999;
+}
+
+.error-message {
+    display: block;
+    color: #e74c3c;
+    font-size: 12px;
+    margin-top: 5px;
+    min-height: 18px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.submit-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(102, 126, 234, 0.6);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+.reset-btn {
+    background-color: #ecf0f1;
+    color: #333;
+    margin-top: 10px;
+}
+
+.reset-btn:hover {
+    background-color: #d5dbdb;
+    transform: translateY(-2px);
+}
+
+.reset-btn:active {
+    transform: translateY(0);
+}
+
+/* Input validation states */
+input.valid {
+    border-color: #27ae60;
+    background-color: #f0fff4;
+}
+
+input.invalid {
+    border-color: #e74c3c;
+    background-color: #fff5f5;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    .container {
+        padding: 30px 20px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="file"] {
+        padding: 10px 12px;
+        font-size: 16px;
+        /* Prevents zoom on iOS */
+    }
+
+    button {
+        padding: 10px;
+    }
+}

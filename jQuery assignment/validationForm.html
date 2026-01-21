@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Form Validation</title>
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="validationForm.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- jQuery Library -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <!-- Flash Message Notification Area -->
+    <div class="flash-message" id="flashMessage"></div>
+    
+    <!-- Main Form Container -->
+    <div class="container">
+        <h1>Registration Form</h1>
+        <p class="form-subtitle">Please fill in all the required fields</p>
+
+        <!-- Registration Form -->
+        <form id="registerForm" enctype="multipart/form-data" method="POST">
+            
+            <!-- Department Selection Field -->
+            <div class="form-group">
+                <label for="department" class="form-label">Department <span class="required">*</span></label>
+                <select id="department" name="department" class="form-input form-select" required>
+                    <option value="">-- Select Department --</option>
+                    <option value="hr">HR Department</option>
+                    <option value="it">IT Department</option>
+                    <option value="sales">Sales Department</option>
+                    <option value="finance">Finance Department</option>
+                </select>
+                <span class="error-message" id="departmentError"></span>
+            </div>
+
+            <!-- First Name Field -->
+            <div class="form-group">
+                <label for="fname" class="form-label">First Name <span class="required">*</span></label>
+                <input type="text" id="fname" name="fname" class="form-input" placeholder="Enter your first name" required>
+                <span class="error-message" id="fnameError"></span>
+            </div>
+
+            <!-- Middle Name Field (Optional) -->
+            <div class="form-group">
+                <label for="mname" class="form-label">Middle Name <span class="optional">(Optional)</span></label>
+                <input type="text" id="mname" name="mname" class="form-input" placeholder="Enter your middle name">
+                <span class="error-message" id="mnameError"></span>
+            </div>
+
+            <!-- Last Name Field -->
+            <div class="form-group">
+                <label for="lname" class="form-label">Last Name <span class="required">*</span></label>
+                <input type="text" id="lname" name="lname" class="form-input" placeholder="Enter your last name" required>
+                <span class="error-message" id="lnameError"></span>
+            </div>
+
+            <!-- Email Address Field -->
+            <div class="form-group">
+                <label for="email" class="form-label">Email Address <span class="required">*</span></label>
+                <input type="email" id="email" name="email" class="form-input" placeholder="Enter your email address" required>
+                <span class="error-message" id="emailError"></span>
+            </div>
+
+            <!-- Password Field with Show/Hide Toggle -->
+            <div class="form-group">
+                <label for="password" class="form-label">Password <span class="required">*</span></label>
+                <div class="password-input-wrapper">
+                    <input type="password" id="password" name="password" class="form-input" placeholder="Enter a strong password" required>
+                    <button type="button" class="password-toggle" id="passwordToggle" title="Show/Hide Password">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                <span class="error-message" id="passwordError"></span>
+                
+                <!-- Live Password Requirements Checker -->
+                <div class="password-requirements">
+                    <p class="requirements-title">Password Requirements:</p>
+                    <div class="requirement-item" id="req-length">
+                        <span class="requirement-icon">✕</span>
+                        <span class="requirement-text">At least 8 characters</span>
+                    </div>
+                    <div class="requirement-item" id="req-uppercase">
+                        <span class="requirement-icon">✕</span>
+                        <span class="requirement-text">One uppercase letter (A-Z)</span>
+                    </div>
+                    <div class="requirement-item" id="req-lowercase">
+                        <span class="requirement-icon">✕</span>
+                        <span class="requirement-text">One lowercase letter (a-z)</span>
+                    </div>
+                    <div class="requirement-item" id="req-number">
+                        <span class="requirement-icon">✕</span>
+                        <span class="requirement-text">One number (0-9)</span>
+                    </div>
+                    <div class="requirement-item" id="req-special">
+                        <span class="requirement-icon">✕</span>
+                        <span class="requirement-text">One special character (@$!%*?&)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Confirm Password Field with Show/Hide Toggle -->
+            <div class="form-group">
+                <label for="confirmPassword" class="form-label">Confirm Password <span class="required">*</span></label>
+                <div class="password-input-wrapper">
+                    <input type="password" id="confirmPassword" name="confirmPassword" class="form-input" placeholder="Re-enter your password" required>
+                    <button type="button" class="password-toggle" id="confirmPasswordToggle" title="Show/Hide Password">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                <span class="error-message" id="confirmPasswordError"></span>
+            </div>
+
+            <!-- Profile Picture Upload Field -->
+            <div class="form-group">
+                <label for="profilePic" class="form-label">Profile Picture <span class="required">*</span></label>
+                <input type="file" id="profilePic" name="profilePic" class="form-input" accept=".jpg,.jpeg,.png">
+                <span class="error-message" id="profilePicError"></span>
+                <small class="file-hint">Allowed formats: JPG, JPEG, PNG (Max 1 MB)</small>
+            </div>
+
+            <!-- Form Action Buttons -->
+            <button type="submit" class="submit-btn">Submit</button>
+            <button type="reset" class="reset-btn">Clear</button>
+        </form>
+    </div>
+
+    <!-- JavaScript File -->
+    <script src="validationForm.js"></script>
+</body>
+</html>
